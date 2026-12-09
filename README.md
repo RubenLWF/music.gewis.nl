@@ -7,13 +7,16 @@ the room's speakers.
 
 | Path | What it is |
 | --- | --- |
-| `docker/` | The image: Spotify on a virtual display, shown through noVNC on port 6080 |
+| `docker/` | The image: Spotify on a virtual display, shown through noVNC on port 6080, without noVNC's control bar and with the tab titled "GEWIS Spotify" |
 | `deploy/prod/deployment.yaml` | One Spotify pod |
 | `deploy/prod/pvc.yaml` | The Longhorn volume holding the Spotify sign-in session |
 | `deploy/prod/novnc.yaml` | noVNC at `music.gewis.nl`, behind a Keycloak login |
 
 `GEWIS/k8s-apps` lists this repository under `CBC/music/`, and Flux deploys
 `deploy/prod/` into the namespace `music-prod`.
+
+Without the control bar there is no on-screen keyboard button, so typing (for
+example in Spotify's search) needs a physical keyboard.
 
 ## Image
 
