@@ -21,12 +21,16 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends spotify-client \
     && rm -rf /var/lib/apt/lists/*
 
-# noVNC has no setting for these: hide its control bar, and title the tab after
-# the app instead of "<desktop name> - noVNC".
+# noVNC has no setting for these: hide its control bar, title the tab after the
+# app instead of "<desktop name> - noVNC", and use Spotify's icon as favicon.
 RUN cd /usr/share/novnc \
-    && sed -i \
+    && for size in 32 64; do \
+        cp "/usr/share/spotify/icons/spotify-linux-${size}.png" "app/images/icons/spotify-${size}.png"; \
+    done \
+    && sed -i -E \
         -e 's|<title>noVNC</title>|<title>GEWIS Spotify</title>|' \
-        -e 's|</head>|<style>#noVNC_control_bar_anchor { display: none !important; }</style></head>|' \
+        -e '/<link rel="(icon|apple-touch-icon)"/d' \
+        -e 's|</head>|<link rel="icon" type="image/png" sizes="32x32" href="app/images/icons/spotify-32.png"><link rel="icon" type="image/png" sizes="64x64" href="app/images/icons/spotify-64.png"><style>#noVNC_control_bar_anchor { display: none !important; }</style></head>|' \
         vnc.html \
     && sed -i \
         -e 's|const PAGE_TITLE = "noVNC";|const PAGE_TITLE = "GEWIS Spotify";|' \
@@ -34,6 +38,8 @@ RUN cd /usr/share/novnc \
         app/ui.js \
     && grep -q '<title>GEWIS Spotify</title>' vnc.html \
     && grep -q 'noVNC_control_bar_anchor { display: none !important; }' vnc.html \
+    && grep -q 'href="app/images/icons/spotify-32.png"' vnc.html \
+    && ! grep -q 'novnc.ico\|novnc-ios-' vnc.html \
     && grep -q 'const PAGE_TITLE = "GEWIS Spotify";' app/ui.js \
     && ! grep -q 'e.detail.name + " - "' app/ui.js
 
