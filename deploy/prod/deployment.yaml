@@ -24,6 +24,7 @@ spec:
         runAsNonRoot: true
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
+      hostname: music.gewis.nl
       containers:
         - name: spotify
           image: ghcr.io/rubenlwf/music.gewis.nl:0.3.0
