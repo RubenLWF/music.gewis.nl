@@ -1,6 +1,6 @@
 # Builds docker/Dockerfile and publishes it as ghcr.io/<owner>/<repo>. A push to
 # main publishes `main` and `sha-<commit>`; the tag `v1.2.3` publishes `1.2.3`
-# and `1.2`, which is what deploy/prod/deployment.yaml pins.
+# and `1.2`, which is what GEWIS/cbc-deployments/music/deployment.yaml pins.
 name: Publish image
 
 on:
