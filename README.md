@@ -8,12 +8,10 @@ the room's speakers.
 | Path | What it is |
 | --- | --- |
 | `docker/` | The image: Spotify on a virtual display, shown through noVNC on port 6080, without noVNC's control bar and with the tab titled "GEWIS Spotify" |
-| `deploy/prod/deployment.yaml` | One Spotify pod |
-| `deploy/prod/pvc.yaml` | The Longhorn volume holding the Spotify sign-in session |
-| `deploy/prod/novnc.yaml` | noVNC at `music.gewis.nl`, behind a Keycloak login |
 
-`GEWIS/k8s-apps` lists this repository under `CBC/music/`, and Flux deploys
-`deploy/prod/` into the namespace `music-prod`.
+Kubernetes manifests live in
+[GEWIS/cbc-deployments/music](https://github.com/GEWIS/cbc-deployments/tree/main/music);
+`GEWIS/k8s-apps` points Flux at that path into the namespace `music-prod`.
 
 Without the control bar there is no on-screen keyboard button, so typing (for
 example in Spotify's search) needs a physical keyboard.
@@ -22,13 +20,14 @@ example in Spotify's search) needs a physical keyboard.
 
 `.github/workflows/image.yml` builds `docker/Dockerfile` and pushes it to
 `ghcr.io/rubenlwf/music.gewis.nl`. A tag `vX.Y.Z` publishes `X.Y.Z`, which is
-the tag `deploy/prod/deployment.yaml` pins. The package is public, so the
-cluster pulls it without a pull secret.
+the tag `GEWIS/cbc-deployments/music/deployment.yaml` pins. The package is
+public, so the cluster pulls it without a pull secret.
 
 ## Access
 
 The Keycloak login is the only lock: noVNC has no password of its own, and the
-NetworkPolicy in `novnc.yaml` admits only Traefik to port 6080. Any GEWIS
+NetworkPolicy in `GEWIS/cbc-deployments/music/novnc.yaml` admits only Traefik
+to port 6080. Any GEWIS
 account may log in. `music.gewis.nl` points at router02, which only answers
 from inside TU/e. The Keycloak client `music-prod` is declared in
 `terraform/50_keycloak-config` in GEWIS/infra.
